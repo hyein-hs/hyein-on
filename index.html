@@ -12,9 +12,41 @@ dialog{width:min(740px,calc(100% - 28px));max-height:90dvh;border:1px solid #f1c
 @media(max-width:500px){.main-clock{padding:19px 14px 18px;gap:2px}.main-clock .clockdate{font-size:14px}.digital-time{font-size:clamp(65px,19vw,88px)}.main-clock .clocktext{font-size:19px}}
 
 .shortcut-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:26px}.shortcut-button{border:1px solid #e7b5d0;background:#fff7fb;color:#a73770;border-radius:17px;min-height:66px;padding:12px 9px;font-weight:750;font-size:15px;display:flex;gap:9px;align-items:center;justify-content:center;box-shadow:0 4px 10px #a6457810}.shortcut-button:hover{background:#fbe7f2}.shortcut-glyph{font-size:25px;line-height:1}.shortcut-dialog{max-width:460px}.shortcut-panel{padding:20px 24px 24px}.shortcut-panel p{font-size:15px;margin:0 0 15px;color:var(--muted)}.shortcut-panel h3{font-size:17px;margin:16px 0 7px}.shortcut-panel ol{padding-left:23px;font-size:15px;margin:0 0 14px}.shortcut-panel li{padding:3px 0}.shortcut-app{display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;background:#fff0f7;margin-bottom:16px}.shortcut-app img{width:50px;height:50px;border-radius:13px}.shortcut-app strong{font-size:18px}.shortcut-app small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.shortcut-panel .btn{width:100%;margin-top:7px}.shortcut-panel .btn.secondary{margin-top:8px}@media(max-width:500px){.shortcut-actions{gap:9px}.shortcut-button{font-size:13px;gap:5px;min-height:58px}.shortcut-glyph{font-size:21px}}
-#confirmPinLabel[hidden]{display:none!important}</style></head><body>
+#confirmPinLabel[hidden]{display:none!important}
+/* A living sky, following the school's local time and weather. */
+body{isolation:isolate;background:#fff4f8}
+#skyScene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(155deg,var(--sky-top,#fce5ef),var(--sky-mid,#fff7fa) 48%,var(--sky-bottom,#f4cddd));transition:filter 1s}
+#skyScene::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at var(--sun-x,78%) var(--sun-y,10%),var(--sky-glow,#fff9e5) 0,transparent 56%);opacity:.85}
+#skyScene .sky-effects{position:absolute;inset:0;overflow:hidden}
+#skyScene .sky-orb{position:absolute;left:var(--sun-x,78%);top:var(--sun-y,10%);width:clamp(110px,28vw,360px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fffaf0d9 0%,#fff0c16b 24%,#ffd9a62e 48%,transparent 70%);opacity:0;animation:skyPulse 12s ease-in-out infinite;transition:opacity 1s}
+#skyScene[data-weather="clear"]:not([data-dark="true"]) .sky-orb{opacity:.95}
+#skyScene[data-weather="partly"]:not([data-dark="true"]) .sky-orb{opacity:.6}
+#skyScene .sky-sweep{position:absolute;inset:-50%;background:linear-gradient(112deg,transparent 36%,#fff9dd26 44%,#fffce741 48%,transparent 58%);opacity:0;animation:skySweep 24s ease-in-out infinite}
+#skyScene[data-weather="clear"]:not([data-dark="true"]) .sky-sweep{opacity:.85}
+.sky-particle{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);height:var(--h);opacity:var(--o);animation-delay:var(--d);animation-duration:var(--t);animation-timing-function:linear;animation-iteration-count:infinite}
+.sky-particle.rain{top:-28px;background:linear-gradient(transparent,#e7ecff 93%);border-radius:4px;animation-name:skyRain}
+.sky-particle.snow{top:-14px;background:#fff;border-radius:50%;box-shadow:0 0 9px #fff8;animation-name:skySnow}
+.sky-particle.star{background:#fff8ed;border-radius:50%;box-shadow:0 0 8px #f4e2ff;animation-name:skyStar;animation-timing-function:ease-in-out}
+.sky-cloud{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);background:radial-gradient(ellipse,#fff9 0%,#fff3 38%,transparent 72%);opacity:var(--o);animation:skyCloud var(--t) linear var(--d) infinite}
+@keyframes skyRain{to{transform:translate3d(-20vw,110vh,0)}}
+@keyframes skySnow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(7vw,54vh,0)}100%{transform:translate3d(-3vw,110vh,0)}}
+@keyframes skyStar{0%,100%{opacity:calc(var(--o)*.25)}50%{opacity:var(--o)}}
+@keyframes skyCloud{0%{transform:translateX(-20vw)}100%{transform:translateX(130vw)}}
+@keyframes skyPulse{0%,100%{scale:1}50%{scale:1.13}}
+@keyframes skySweep{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
+.sky-weather{display:inline-flex;gap:7px;align-items:center;margin-top:12px;padding:5px 12px;border:1px solid #ffffff96;background:#ffffff65;box-shadow:0 4px 16px #7a31590b;border-radius:99px;font-size:12px;font-weight:700;color:#79536d}
+.sky-weather a{font-size:10px;color:inherit;font-weight:500;text-underline-offset:2px;opacity:.78}
+body[data-sky-dark="true"]>.brand,body[data-sky-dark="true"]>header .brand,body[data-sky-dark="true"] .hero h1,body[data-sky-dark="true"] .section-head h2,body[data-sky-dark="true"] .meal-heading h2{color:#fff5fb}
+body[data-sky-dark="true"] .hero h1 span{color:#ffadd5}
+body[data-sky-dark="true"] .hero p,body[data-sky-dark="true"] .meal-heading .meal-date,body[data-sky-dark="true"] .section-head span,body[data-sky-dark="true"] .meal-note,body[data-sky-dark="true"] .meal-note .meal-source,body[data-sky-dark="true"] .footer{color:#f6d6e9}
+body[data-sky-dark="true"] .footer strong{color:#ffadd5}
+body[data-sky-dark="true"] .sky-weather{color:#fff0fa;background:#3525428a;border-color:#f4c5dd52}
+body[data-sky-dark="true"] .admin{background:#3525428a;color:#fff0fa;border-color:#f4c5dd72}
+body[data-sky-dark="true"] .main-clock{box-shadow:0 12px 36px #1e123b28}
+@media(prefers-reduced-motion:reduce){#skyScene *,#skyScene::before{animation:none!important;transition:none!important}.sky-particle.rain,.sky-particle.snow{top:var(--y)}}
+</style></head><body><div id="skyScene" aria-hidden="true"><div class="sky-orb"></div><div class="sky-sweep"></div><div class="sky-effects"></div></div>
 <header><div class="brand"><div class="mark">H</div>목포혜인여자고등학교</div><button class="admin" id="adminBtn"><span aria-hidden="true">⚙</span> 관리자</button></header>
-<main class="main"><section class="hero"><h1 id="title">혜인<span>ON</span></h1><p>혜인의 하루, 한 곳에서 연결하다.</p></section>
+<main class="main"><section class="hero"><h1 id="title">혜인<span>ON</span></h1><p>혜인의 하루, 한 곳에서 연결하다.</p><div class="sky-weather"><span id="skyWeather">목포 날씨 확인 중…</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="날씨 출처 Open-Meteo">Open-Meteo</a></div></section>
 <section class="clock main-clock" aria-label="현재 시각과 교시"><div class="clockdate" id="date"></div><div class="digital-time" id="digitalTime" aria-label="현재 시각">00:00</div><div class="clocktext" id="clock" aria-live="polite"></div><div class="period-detail" id="periodDetail"></div></section>
 <section class="meal-section" id="dailyMeals" aria-labelledby="mealTitle"><div class="meal-heading"><div><h2 id="mealTitle">오늘의 급식</h2><span class="meal-date" id="mealDate"></span></div><button class="refresh-meal" id="refreshMeal" type="button">↻ 새로고침</button></div><div class="meal-grid" id="mealGrid" aria-live="polite"></div><div class="meal-note"><span id="mealStatus" role="status">나이스 급식 정보 불러오는 중</span><label><input type="checkbox" id="showAllergy"> 알레르기 번호 표시</label></div><div class="meal-note"><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&infSeq=1" target="_blank" rel="noopener noreferrer" class="meal-source">출처: 나이스 교육정보 개방 포털</a></div></section>
 <div class="section-head"><h2>바로가기</h2><span id="linkCount"></span></div><section class="links" id="links"></section><section class="shortcut-actions" aria-label="혜인ON 바로가기 만들기"><button type="button" id="mobileShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">📱</span>모바일용 아이콘 만들기</button><button type="button" id="pcShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">🖥️</span>PC용 바로가기 만들기</button></section><footer class="footer"><strong>혜인ON</strong> · 목포혜인여자고등학교</footer>
@@ -74,4 +106,74 @@ function mobileHelp(){let instructions='';if(onApple||!onAndroid)instructions+='
 $('#mobileShortcut').onclick=async()=>{if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){notify('이미 혜인ON 앱으로 열려 있습니다.');return}if(installEvent&&(onAndroid||onApple)){let e=installEvent;installEvent=null;try{await e.prompt();const choice=await e.userChoice;if(choice.outcome==='accepted')notify('설치가 시작되었습니다.');else mobileHelp()}catch{mobileHelp()}}else mobileHelp()};
 function downloadShortcut(mac=false){let content=mac?'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+esc(portalURL)+'</string></dict></plist>':'[InternetShortcut]\r\nURL='+portalURL+'\r\n';let blob=new Blob([content],{type:mac?'application/xml':'application/internet-shortcut'});let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=mac?'혜인ON.webloc':'혜인ON.url';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 $('#pcShortcut').onclick=()=>{openShortcut('PC용 바로가기 만들기','<p>운영체제에 맞는 바로가기 파일을 내려받아 바탕화면으로 옮겨 주세요. 아이콘을 열면 혜인ON에 바로 연결됩니다.</p><button type="button" class="btn" id="downloadWin">Windows용 다운로드 (.url)</button><button type="button" class="btn secondary" id="downloadMac">Mac용 다운로드 (.webloc)</button><p style="margin:15px 0 0">다운로드 폴더에서 파일을 바탕화면으로 드래그하면 됩니다.</p>');$('#downloadWin').onclick=()=>downloadShortcut(false);$('#downloadMac').onclick=()=>downloadShortcut(true)};
+</script><script>
+(()=>{
+  const scene=document.getElementById('skyScene'),fx=scene.querySelector('.sky-effects'),status=document.getElementById('skyWeather');
+  const cacheKey='hyein-on-sky-v1';
+  let weather=null,weatherAt=0,fetching=false,lastAttempt=0,lastEffect='',lastColor='';
+  const palettes={night:['#29233f','#44304f','#69415d','#9977a6'],dawn:['#a294bb','#efd0e2','#f6b3b5','#ffdbbd'],morning:['#f2d9e9','#fff7f5','#ffdce9','#fffae4'],day:['#f9dcee','#fff6fa','#f3cce2','#fffbe6'],gold:['#eac4da','#fce1db','#f0b6c4','#ffdfaa'],dusk:['#887496','#d7a3bb','#a77398','#f9b599']};
+  const pad=n=>String(n).padStart(2,'0');
+  function localTime(now=new Date()){
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(v=>[v.type,v.value]));
+    return {date:p.year+'-'+p.month+'-'+p.day,min:Number(p.hour)*60+Number(p.minute)};
+  }
+  const fromISO=s=>typeof s==='string'&&s.includes('T')?Number(s.slice(11,13))*60+Number(s.slice(14,16)):NaN;
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const mix=(x,y,t)=>{const a=x.match(/[\da-f]{2}/gi).map(n=>parseInt(n,16)),b=y.match(/[\da-f]{2}/gi).map(n=>parseInt(n,16));return '#'+a.map((n,i)=>Math.round(n+(b[i]-n)*t).toString(16).padStart(2,'0')).join('')};
+  function classify(code){
+    if(code===0||code===1)return ['clear','맑음','☀️'];
+    if(code===2)return ['partly','구름 조금','🌤️'];
+    if(code===3)return ['cloud','흐림','☁️'];
+    if([45,48].includes(code))return ['fog','안개','🌫️'];
+    if([51,53,55,56,57].includes(code))return ['drizzle','이슬비','🌦️'];
+    if([61,63,65,66,67,80,81,82].includes(code))return ['rain','비','🌧️'];
+    if([71,73,75,77,85,86].includes(code))return ['snow','눈','❄️'];
+    if([95,96,97,99].includes(code))return ['rain','뇌우','⛈️'];
+    return ['unknown','날씨 정보 없음',''];
+  }
+  function effects(kind,dark){
+    const k=kind+':'+dark;if(lastEffect===k)return;lastEffect=k;fx.replaceChildren();
+    const add=(type,count)=>{const frag=document.createDocumentFragment();for(let i=0;i<count;i++){const el=document.createElement('i');el.className=type==='cloud'?'sky-cloud':'sky-particle '+type;let size=type==='snow'?3+Math.random()*5:type==='star'?1+Math.random()*2:1+Math.random();let t=type==='snow'?9+Math.random()*10:type==='star'?3+Math.random()*6:type==='cloud'?35+Math.random()*30:kind==='drizzle'?2.3+Math.random()*1.8:1.1+Math.random()*1.5;let vars={'--x':(type==='cloud'?-45:Math.random()*120)+'%','--y':Math.random()*(type==='star'?65:100)+'%','--w':type==='cloud'?(40+Math.random()*45)+'vw':size+'px','--h':type==='cloud'?(13+Math.random()*18)+'vh':type==='rain'?(kind==='drizzle'?12+Math.random()*9:22+Math.random()*25)+'px':size+'px','--o':(type==='cloud'?.35+Math.random()*.35:type==='rain'?.32+Math.random()*.4:.45+Math.random()*.5),'--t':t+'s','--d':(-Math.random()*t)+'s'};for(const [n,v] of Object.entries(vars))el.style.setProperty(n,v);frag.append(el)}fx.append(frag)};
+    if(kind==='drizzle'||kind==='rain')add('rain',kind==='drizzle'?25:52);
+    else if(kind==='snow')add('snow',42);
+    else if(['cloud','fog','partly'].includes(kind))add('cloud',kind==='partly'?3:6);
+    if(dark&&['clear','partly','unknown'].includes(kind))add('star',32);
+  }
+  function renderSky(){
+    const time=localTime(),m=time.min;const fresh=weather&&Date.now()-weatherAt<3600000;
+    const day=weather?.daily?.time?.indexOf(time.date)??-1;
+    const sr=day>=0?fromISO(weather.daily.sunrise?.[day]):NaN,ss=day>=0?fromISO(weather.daily.sunset?.[day]):NaN;
+    const sunrise=Number.isFinite(sr)?sr:420,sunset=Number.isFinite(ss)?ss:1080;
+    const middle=(sunrise+sunset)/2;
+    const anchors=[[0,'night'],[sunrise-75,'night'],[sunrise,'dawn'],[sunrise+90,'morning'],[middle,'day'],[sunset-85,'gold'],[sunset,'dusk'],[sunset+75,'night'],[1440,'night']];
+    let idx=anchors.findIndex((v,i)=>i>0&&m<=v[0]);if(idx<1)idx=anchors.length-1;
+    const [a,an]=anchors[idx-1],[b,bn]=anchors[idx],q=clamp((m-a)/(b-a)),t=q*q*(3-2*q);
+    const [kind,label,icon]=fresh?classify(weather.current.weather_code):['unknown','날씨 정보 확인 중',''];
+    let colors=palettes[an].map((x,i)=>mix(x,palettes[bn][i],t));
+    const dark=m<sunrise-20||m>sunset+24;
+    if(['drizzle','rain','cloud','fog','snow'].includes(kind)){
+      const gray=dark?['#292d45','#47415b','#65556c','#9093ad']:['#c6ccde','#e2dce9','#d0c4da','#eff3fa'];
+      const amount=kind==='fog'?.73:kind==='snow'?.58:kind==='drizzle'?.48:.60;
+      colors=colors.map((c,i)=>mix(c,gray[i],amount));
+    }
+    const colorKey=colors.join()+m+kind;
+    if(colorKey!==lastColor){lastColor=colorKey;['--sky-top','--sky-mid','--sky-bottom','--sky-glow'].forEach((n,i)=>scene.style.setProperty(n,colors[i]));const daylight=clamp((m-sunrise)/(sunset-sunrise));scene.style.setProperty('--sun-x',(15+70*daylight)+'%');scene.style.setProperty('--sun-y',(35-27*Math.sin(Math.PI*daylight))+'%');}
+    const lum=h=>{const c=h.match(/[\da-f]{2}/gi).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};const darkText=lum(colors[1])<.24;scene.dataset.weather=kind;scene.dataset.dark=String(dark);document.body.dataset.skyDark=String(darkText);
+    effects(kind,dark);
+    const period=m<sunrise-20?'밤':m<sunrise+100?'아침':m<sunset-85?'낮':m<sunset+24?'저녁':'밤';
+    const temp=fresh&&Number.isFinite(weather.current.temperature_2m)?' · '+Math.round(weather.current.temperature_2m)+'°C':'';
+    const display=fresh?'목포 '+(dark&&kind==='clear'?'🌙':icon)+' '+label+temp:'목포 · '+period+(lastAttempt&& !fetching?' · 날씨 연결 대기':'');
+    if(status.textContent!==display)status.textContent=display;
+  }
+  function loadCache(){try{const c=JSON.parse(localStorage.getItem(cacheKey));if(c&&c.data&&Number.isFinite(c.at)&&Date.now()-c.at<3600000){weather=c.data;weatherAt=c.at}}catch{}}
+  async function fetchWeather(){
+    if(fetching||Date.now()-lastAttempt<600000)return;fetching=true;lastAttempt=Date.now();
+    const params=new URLSearchParams({latitude:'34.81',longitude:'126.39',current:'weather_code,temperature_2m',daily:'sunrise,sunset',timezone:'Asia/Seoul',forecast_days:'2'});
+    const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),10000);
+    try{const r=await fetch('https://api.open-meteo.com/v1/forecast?'+params,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw Error('weather');const d=await r.json();if(!Number.isFinite(d.current?.weather_code)||!Array.isArray(d.daily?.time))throw Error('weather data');weather=d;weatherAt=Date.now();try{localStorage.setItem(cacheKey,JSON.stringify({data:d,at:weatherAt}))}catch{}}
+    catch{}finally{clearTimeout(timer);fetching=false;renderSky()}
+  }
+  loadCache();renderSky();fetchWeather();setInterval(()=>{renderSky();fetchWeather()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderSky();fetchWeather()}});
+})();
 </script></body></html>
