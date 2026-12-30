@@ -273,9 +273,37 @@ body[data-sky-dark="true"] .admin{color:#a13d70;background:#ffffffaa;border-colo
 .event-edit-row .small-btn{padding:4px;min-height:32px}
 .event-add{border:1px solid #edcce0;border-radius:14px;padding:3px 8px;background:#fff;color:#a13770;font-size:11px;font-weight:700}
 @media(max-width:640px){.schedule-unified .mini-table th,.schedule-unified .mini-table td{height:17px;padding:1px 2px}.schedule-unified .mini-table thead th{height:21px}.event-table th{width:72px;font-size:11px}.event-table td{padding:5px 7px;font-size:12px}.schedule-unified .meal-heading h2{font-size:16px}}
+
+.hero-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top-overview .hero .hero-title-row .sky-weather{margin:0;flex:none;max-width:100%}
+.week-controls{display:flex;align-items:center;gap:5px}
+.week-arrow,.week-today{border:1px solid #edcadd;border-radius:15px;background:#fff9fc;color:#a13770;font-weight:800;line-height:1.2;padding:5px 10px;font-size:12px}
+.week-arrow{font-size:19px;line-height:1;padding:2px 10px}
+.event-import{border:1px solid #efdbe6;background:#fff8fc;border-radius:12px;padding:12px;margin-bottom:12px}
+.event-import summary{cursor:pointer;color:#a13770;font-weight:800;font-size:14px}
+.event-import .import-form{display:grid;gap:9px;padding-top:10px}
+.event-import textarea,.event-import input[type=number],.event-import select{width:100%;border:1px solid #ecd1df;border-radius:8px;padding:8px;background:white;font:inherit;font-size:13px;color:#43283d}
+.event-import textarea{min-height:95px;resize:vertical}
+.event-import .file-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.event-import input[type=file]{max-width:100%;font-size:12px}
+.event-import .import-status{font-size:12px;color:#804d6c;white-space:pre-wrap;overflow-wrap:anywhere}
+.import-preview{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+.import-preview th,.import-preview td{padding:5px;border-bottom:1px solid #efdae6;text-align:left;overflow-wrap:anywhere}
+.import-preview th{width:92px;color:#754c62}
+.import-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.hero-title-row{gap:6px;justify-content:flex-start}.hero-title-row .sky-weather{max-width:100%;gap:3px}.top-overview .hero .hero-title-row .sky-weather{font-size:10px}.week-arrow{padding:2px 8px}}
+@media(min-width:651px){
+.portal-grid>.dashboard-side{align-self:stretch;display:flex;flex-direction:column}
+.portal-grid>.schedule-unified{align-self:stretch;display:flex;flex-direction:column}
+.dashboard-side .events-section{flex:1;display:flex;flex-direction:column}
+.dashboard-side #eventWeeks{flex:1;display:flex;flex-direction:column}
+.dashboard-side .event-week{flex:1;display:flex;flex-direction:column}
+.dashboard-side .event-week .event-table{flex:1;height:100%}
+.schedule-unified .meal-section{margin-top:auto;padding-top:12px;border-top:1px solid #efd9e5}
+}
 </style></head><body><div id="skyScene" aria-hidden="true"><div class="sky-orb"></div><div class="sky-sweep"></div><div class="sky-effects"></div></div>
 <header><div class="brand"><div class="mark">H</div><span class="school-name">목포혜인여자고등학교</span><span class="teacher-badge">교사용</span></div><button class="admin" id="adminBtn"><span aria-hidden="true">⚙</span> 설정</button></header>
-<main class="main"><div class="top-overview portal-grid"><section class="hero"><h1 id="title">혜인<span>ON</span></h1><p id="slogan"></p><div class="sky-weather"><span id="skyWeather">목포 날씨 확인 중…</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="날씨 출처 Open-Meteo">Open-Meteo</a></div></section><div class="schedule-unified"><section class="clock main-clock" aria-label="현재 시각과 교시"><div class="clockdate" id="date"></div><div class="digital-time" id="digitalTime" aria-label="현재 시각">00:00</div><div class="clocktext" id="clock" aria-live="polite"></div><div class="period-detail" id="periodDetail" hidden></div></section><section class="mini-schedule-section" aria-labelledby="myScheduleTitle"><div class="section-head"><h2 id="myScheduleTitle">내 시간표</h2><button type="button" id="todayScheduleToggle" class="today-toggle" aria-haspopup="dialog" aria-controls="personalDialog"><span aria-hidden="true">▦</span> 시간표 편집</button></div><div class="mini-schedule"><div id="miniSchedule"></div></div></section><section class="meal-section" id="dailyMeals" aria-labelledby="mealTitle"><div class="meal-heading"><div><h2 id="mealTitle">오늘의 급식</h2><span class="meal-date" id="mealDate" hidden></span></div></div><div class="meal-carousel"><button type="button" id="mealPrev" class="meal-nav" aria-label="조식 보기"><span aria-hidden="true">‹</span><small>조식</small></button><div class="meal-grid" id="mealGrid" aria-live="polite"></div><button type="button" id="mealNext" class="meal-nav" aria-label="석식 보기"><span aria-hidden="true">›</span><small>석식</small></button></div><div class="meal-note compact-meal-note" id="mealNote" hidden><span id="mealStatus" role="status"></span></div></section></div><div class="dashboard-side"><div class="section-head"><h2>바로가기</h2><span id="linkCount" hidden></span><span id="sharedStatus" class="shared-status" title="공통 배너 상태">연결 중</span></div><section class="links" id="links"></section><section class="events-section" id="weeklyEvents" aria-labelledby="eventsTitle"><div class="section-head"><h2 id="eventsTitle">주간 행사</h2></div><div id="eventWeeks"></div></section>
+<main class="main"><div class="top-overview portal-grid"><section class="hero"><div class="hero-title-row"><h1 id="title">혜인<span>ON</span></h1><div class="sky-weather"><span id="skyWeather">목포 날씨 확인 중…</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="날씨 출처 Open-Meteo">Open-Meteo</a></div></div><p id="slogan"></p></section><div class="schedule-unified"><section class="clock main-clock" aria-label="현재 시각과 교시"><div class="clockdate" id="date"></div><div class="digital-time" id="digitalTime" aria-label="현재 시각">00:00</div><div class="clocktext" id="clock" aria-live="polite"></div><div class="period-detail" id="periodDetail" hidden></div></section><section class="mini-schedule-section" aria-labelledby="myScheduleTitle"><div class="section-head"><h2 id="myScheduleTitle">내 시간표</h2><button type="button" id="todayScheduleToggle" class="today-toggle" aria-haspopup="dialog" aria-controls="personalDialog"><span aria-hidden="true">▦</span> 시간표 편집</button></div><div class="mini-schedule"><div id="miniSchedule"></div></div></section><section class="meal-section" id="dailyMeals" aria-labelledby="mealTitle"><div class="meal-heading"><div><h2 id="mealTitle">오늘의 급식</h2><span class="meal-date" id="mealDate" hidden></span></div></div><div class="meal-carousel"><button type="button" id="mealPrev" class="meal-nav" aria-label="조식 보기"><span aria-hidden="true">‹</span><small>조식</small></button><div class="meal-grid" id="mealGrid" aria-live="polite"></div><button type="button" id="mealNext" class="meal-nav" aria-label="석식 보기"><span aria-hidden="true">›</span><small>석식</small></button></div><div class="meal-note compact-meal-note" id="mealNote" hidden><span id="mealStatus" role="status"></span></div></section></div><div class="dashboard-side"><div class="section-head"><h2>바로가기</h2><span id="linkCount" hidden></span><span id="sharedStatus" class="shared-status" title="공통 배너 상태">연결 중</span></div><section class="links" id="links"></section><section class="events-section" id="weeklyEvents" aria-labelledby="eventsTitle"><div class="section-head"><h2 id="eventsTitle">주간 행사</h2><div class="week-controls"><button type="button" class="week-arrow" id="weekPrev" aria-label="이전 주">‹</button><button type="button" class="week-today" id="weekToday" aria-label="이번 주로 돌아가기">이번 주</button><button type="button" class="week-arrow" id="weekNext" aria-label="다음 주">›</button></div></div><div id="eventWeeks"></div></section>
 </div></div><section class="shortcut-actions" aria-label="혜인ON 바로가기 만들기"><button type="button" id="mobileShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">📱</span>모바일 아이콘</button><button type="button" id="pcShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">🖥️</span>PC 바로가기</button><button type="button" id="startPage" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">🏠</span>이 화면을 시작 페이지로</button></section>
 </main>
 <dialog id="shortcutDialog" class="shortcut-dialog" aria-labelledby="shortcutTitle"><div class="modal-head"><h2 id="shortcutTitle">혜인ON 바로가기</h2><button class="close" id="closeShortcut" aria-label="닫기">×</button></div><div class="shortcut-panel" id="shortcutPanel"></div></dialog>
@@ -319,15 +347,105 @@ function weekDates(offset=0){
  return Array.from({length:5},(_,i)=>{const day=new Date(d);day.setUTCDate(d.getUTCDate()+i);return day});
 }
 const weekRange=dates=>calendarLabel(dates[0]).split(' ')[0]+' – '+calendarLabel(dates[4]).split(' ')[0];
-let eventsSignature='';
+let eventsSignature='',weekOffset=0,eventEditOffset=0;
+function weekCaption(offset){return offset===0?'이번 주':offset===-1?'지난 주':offset===1?'다음 주':offset<0?Math.abs(offset)+'주 전':offset+'주 후'}
 function renderWeeklyEvents(){
  const root=$('#eventWeeks');if(!root)return;
- const today=calendarKey(kstCalendarDay()),weeks=[weekDates(0),weekDates(1)],sig=JSON.stringify([today,data.events]);if(sig===eventsSignature)return;eventsSignature=sig;
- root.innerHTML=weeks.map((dates,i)=>'<div class="event-week"><div class="event-week-title">'+(i===0?'이번 주':'다음 주')+'<span>'+esc(weekRange(dates))+'</span></div><table class="event-table" aria-label="'+(i===0?'이번 주 행사':'다음 주 행사')+'"><tbody>'+dates.map(d=>{const k=calendarKey(d),items=data.events?.[k]||[];return '<tr class="'+(k===today?'event-today':'')+'"><th scope="row">'+esc(calendarLabel(d))+'</th><td>'+ (items.length?items.map(e=>'<span class="event-line" style="color:'+e.color+';font-weight:'+(e.bold?'800':'400')+'">'+esc(e.text)+'</span>').join(''):'<span class="event-empty">—</span>')+'</td></tr>'}).join('')+'</tbody></table></div>').join('');
+ const today=calendarKey(kstCalendarDay()),dates=weekDates(weekOffset),label=weekCaption(weekOffset),sig=JSON.stringify([today,weekOffset,data.events]);if(sig===eventsSignature)return;eventsSignature=sig;
+ root.innerHTML='<div class="event-week"><div class="event-week-title">'+esc(label)+'<span>'+esc(weekRange(dates))+'</span></div><table class="event-table" aria-label="'+esc(label+' 행사')+'"><tbody>'+dates.map(d=>{const k=calendarKey(d),items=data.events?.[k]||[];return '<tr class="'+(k===today?'event-today':'')+'"><th scope="row">'+esc(calendarLabel(d))+'</th><td>'+(items.length?items.map(e=>'<span class="event-line" style="color:'+e.color+';font-weight:'+(e.bold?'800':'400')+'">'+esc(e.text)+'</span>').join(''):'<span class="event-empty">—</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
 }
+$('#weekPrev').onclick=()=>{weekOffset--;renderWeeklyEvents()};
+$('#weekNext').onclick=()=>{weekOffset++;renderWeeklyEvents()};
+$('#weekToday').onclick=()=>{weekOffset=0;renderWeeklyEvents()};
+
+let xlsxLoader=null;
+function loadXlsxParser(){
+ if(window.XLSX)return Promise.resolve(window.XLSX);
+ if(!xlsxLoader)xlsxLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';script.onload=()=>window.XLSX?resolve(window.XLSX):reject(Error('엑셀 분석 기능을 불러오지 못했습니다.'));script.onerror=()=>{script.remove();xlsxLoader=null;reject(Error('엑셀 분석 기능 연결 실패. 셀 복사·붙여넣기를 이용해 주세요.'))};document.head.appendChild(script)});
+ return xlsxLoader;
+}
+function validCalendarKey(year,month,day){
+ if(!Number.isInteger(year)||year<1900||year>2200||month<1||month>12||day<1||day>31)return '';
+ const date=new Date(Date.UTC(year,month-1,day));return date.getUTCFullYear()===year&&date.getUTCMonth()===month-1&&date.getUTCDate()===day?calendarKey(date):'';
+}
+function importedDate(v,year){
+ if(v instanceof Date&&!isNaN(v))return validCalendarKey(v.getUTCFullYear(),v.getUTCMonth()+1,v.getUTCDate());
+ if(typeof v==='number'&&v>=20000&&v<=100000)return calendarKey(new Date(Date.UTC(1899,11,30)+Math.floor(v)*86400000));
+ const s=String(v??'').trim().replace(/\s*\([월화수목금토일](?:요일)?\)\s*$/,'').replace(/\s+[월화수목금토일](?:요일)?$/,'').trim();
+ let m=s.match(/^(\d{4})\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*[일.]?$/);
+ if(m)return validCalendarKey(+m[1],+m[2],+m[3]);
+ m=s.match(/^(\d{1,2})\s*[-./]\s*(\d{1,2})\s*[-./]\s*(\d{2}|\d{4})$/);
+ if(m)return validCalendarKey(+m[3]<100?2000+(+m[3]):+m[3],+m[1],+m[2]);
+ m=s.match(/^(\d{1,2})\s*[-./월]\s*(\d{1,2})\s*[일.]?$/);
+ if(m)return validCalendarKey(year,+m[1],+m[2]);
+ if(/^\d{8}$/.test(s))return validCalendarKey(+s.slice(0,4),+s.slice(4,6),+s.slice(6,8));
+ return '';
+}
+function parseCopiedCells(text){
+ const separator=text.includes('\t')?'\t':',',rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'&&(quoted||cell==='')){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(!quoted&&c===separator){row.push(cell);cell=''}else if(!quoted&&(c==='\n'||c==='\r')){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}return rows;
+}
+function parseEventRows(rows,year){
+ const normalized=s=>String(s??'').replace(/\s+/g,'').toLowerCase();
+ const isDateHeader=s=>/^(일자|날짜|일시|월일|일정일|일정일자|date|일자\(월\/일\))$/.test(normalized(s));
+ const isTextHeader=s=>/^(행사|행사명|행사내용|주요행사|내용|일정|일정내용|학사일정|학사행사|학사일정내용|주요업무|일정명|event|description)$/.test(normalized(s));
+ const isMonthHeader=s=>/^(월|월별|month)$/.test(normalized(s));
+ const isDayHeader=s=>/^(일|일별|day)$/.test(normalized(s));
+ let header=-1,dc=-1,mc=-1,dayc=-1,ec=-1;
+ for(let i=0;i<Math.min(40,rows.length);i++){const r=rows[i],e=r.findIndex(isTextHeader),d=r.findIndex(isDateHeader),m=r.findIndex(isMonthHeader),day=r.findIndex(isDayHeader);if(e>=0&&(d>=0||(m>=0&&day>=0))){header=i;dc=d;mc=m;dayc=day;ec=e;break}}
+ const out=[],seen=new Set;let skipped=0,month=0;
+ for(let i=header+1;i<rows.length;i++){
+  const r=rows[i];if(!Array.isArray(r)||!r.some(v=>String(v??'').trim()))continue;let date='',content='';
+  if(header>=0){
+   if(dc>=0)date=importedDate(r[dc],year);
+   else{const m=String(r[mc]??'').trim().match(/^(\d{1,2})\s*월?$/),d=String(r[dayc]??'').trim().match(/^(\d{1,2})\s*일?$/);if(m)month=+m[1];if(month&&d)date=validCalendarKey(year,month,+d[1])}
+   content=String(r[ec]??'').trim();
+  }else{
+   const jd=r.slice(0,5).findIndex(v=>importedDate(v,year));
+   if(jd>=0){date=importedDate(r[jd],year);content=r.slice(jd+1).map(x=>String(x??'').trim()).filter(x=>x&&!/^[월화수목금토일](?:요일)?$/.test(x)).join(' · ')}
+   else{const m=String(r[0]??'').trim().match(/^(\d{1,2})\s*월?$/),d=String(r[1]??'').trim().match(/^(\d{1,2})\s*일?$/);if(m)month=+m[1];if(month&&d){date=validCalendarKey(year,month,+d[1]);content=r.slice(2).map(x=>String(x??'').trim()).filter(x=>x&&!/^[월화수목금토일](?:요일)?$/.test(x)).join(' · ')}}
+  }
+  if(!content||!date){if(content||(!date&&r.length>1))skipped++;continue}
+  for(const line of content.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
+   const text=line.slice(0,240),k=date+'|'+text;if(!seen.has(k)){out.push({date,text});seen.add(k)}
+  }
+ }
+ return {items:out.sort((a,b)=>a.date.localeCompare(b.date)),skipped};
+}
+function eventImportMarkup(){
+ return '<details class="event-import"><summary>학사일정표 가져오기 (Excel)</summary><div class="import-form"><label class="field">연도 없는 날짜의 기준 연도<input id="importYear" type="number" min="1900" max="2200" value="'+kstCalendarDay().getUTCFullYear()+'"></label><div class="file-row"><input id="importEventFile" type="file" accept=".xls,.xlsx,.csv,.tsv" aria-label="학사일정 엑셀 파일"><select id="importSheet" aria-label="시트 선택" hidden></select></div><textarea id="importEventPaste" aria-label="엑셀 셀 붙여넣기" placeholder="엑셀에서 날짜와 행사 열을 복사해 붙여넣기&#10;날짜&#9;행사&#10;2027-03-02&#9;개학식"></textarea><p class="note">날짜 | 행사 또는 월 | 일 | 행사 열을 사용하세요. 연도가 없는 날짜는 위 연도를 적용합니다.</p><div class="import-actions"><button type="button" class="btn secondary" id="analyzeEvents">붙여넣은 내용 확인</button><button type="button" class="btn" id="applyImportedEvents" disabled>등록하기</button></div><div id="importEventStatus" class="import-status" role="status"></div><div id="importEventPreview"></div></div></details>';
+}
+function bindEventImport(el){
+ const file=el.querySelector('#importEventFile'),paste=el.querySelector('#importEventPaste'),year=el.querySelector('#importYear'),sheet=el.querySelector('#importSheet'),status=el.querySelector('#importEventStatus'),preview=el.querySelector('#importEventPreview'),apply=el.querySelector('#applyImportedEvents');
+ let book=null,rows=null,pending=[],latest=0;
+ function analyze(input){
+  const y=Number(year.value);if(!Number.isInteger(y)||y<1900||y>2200){status.textContent='기준 연도를 확인하세요.';apply.disabled=true;return}
+  rows=input;const parsed=parseEventRows(input,y);pending=parsed.items;
+  status.textContent=pending.length?'행사 '+pending.length+'건 인식 · '+new Set(pending.map(x=>x.date)).size+'일'+(parsed.skipped?' · 미인식 행 '+parsed.skipped+'개 (확인 필요)':''):'날짜와 행사 내용을 인식하지 못했습니다. 날짜 | 행사 열 형식을 확인하세요.';
+  preview.innerHTML=pending.length?'<table class="import-preview">'+pending.slice(0,15).map(e=>'<tr><th>'+esc(e.date)+'</th><td>'+esc(e.text)+'</td></tr>').join('')+'</table>'+(pending.length>15?'<p class="note">외 '+(pending.length-15)+'건</p>':''):'';
+  apply.disabled=!pending.length;
+ }
+ function analyzeSheet(){if(!book)return;const ws=book.Sheets[sheet.value];analyze(window.XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:'',blankrows:false}))}
+ file.onchange=async()=>{const f=file.files?.[0];if(!f)return;const request=++latest;pending=[];rows=null;book=null;preview.innerHTML='';apply.disabled=true;sheet.hidden=true;
+  if(f.size>10*1024*1024){status.textContent='10MB 이하 파일을 선택하세요.';return}status.textContent='엑셀 분석 중…';try{
+   if(/\.(csv|tsv)$/i.test(f.name)){const content=await f.text();if(request!==latest)return;analyze(parseCopiedCells(content));return}
+   const XLSX=await loadXlsxParser(),buffer=await f.arrayBuffer();if(request!==latest)return;book=XLSX.read(buffer,{type:'array',cellDates:true,sheetRows:4000});sheet.innerHTML=book.SheetNames.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');sheet.hidden=book.SheetNames.length<2;analyzeSheet()
+  }catch(err){if(request===latest)status.textContent=err.message||'파일을 분석하지 못했습니다.'}
+ };
+ sheet.onchange=analyzeSheet;
+ el.querySelector('#analyzeEvents').onclick=()=>{latest++;book=null;sheet.hidden=true;analyze(parseCopiedCells(paste.value))};
+ year.onchange=()=>{if(rows)analyze(rows)};
+ apply.onclick=()=>{let added=0,duplicates=0,limited=0;draft.events=draft.events||{};const keys=new Set(Object.keys(draft.events));for(const item of pending){const list=draft.events[item.date]||[];if(list.some(x=>x.text.trim()===item.text)){duplicates++;continue}if(list.length>=8||(!keys.has(item.date)&&keys.size>=730)){limited++;continue}list.push({text:item.text,color:EVENT_COLOR,bold:false});draft.events[item.date]=list;keys.add(item.date);added++}const first=pending[0]?.date;
+  if(first){const firstDay=new Date(first+'T00:00:00Z'),monday=weekDates(0)[0];eventEditOffset=Math.floor((firstDay-monday)/604800000)}
+  renderEventEditor(el);notify('행사 '+added+'건 추가'+(duplicates?' · 중복 '+duplicates+'건 제외':'')+(limited?' · 한도 '+limited+'건 제외':'')+' · 변경사항 저장을 눌러 적용하세요.')
+ };
+}
+
 function renderEventEditor(el){
  draft.events=draft.events||{};
- el.innerHTML='<p class="note">행사를 입력하고 색상과 <strong>B</strong> 버튼으로 굵기를 지정하세요. 저장하면 모두에게 적용됩니다.</p>'+[weekDates(0),weekDates(1)].map((dates,i)=>'<div class="event-edit-week"><div class="event-week-title">'+(i===0?'이번 주':'다음 주')+'<span>'+esc(weekRange(dates))+'</span></div>'+dates.map(d=>{const k=calendarKey(d),items=draft.events[k]||[];return '<div class="event-edit-day"><div class="event-edit-day-head">'+esc(calendarLabel(d))+'<button class="event-add" type="button" data-event-add="'+k+'" '+(items.length>=8?'disabled':'')+'>+ 행사 추가</button></div>'+items.map((e,j)=>'<div class="event-edit-row" data-event-date="'+k+'" data-event-index="'+j+'"><textarea maxlength="240" aria-label="'+esc(calendarLabel(d)+' 행사 '+(j+1))+'" placeholder="행사 내용">'+esc(e.text)+'</textarea><input type="color" value="'+e.color+'" title="글자 색상" aria-label="글자 색상"><button type="button" class="event-bold" aria-pressed="'+e.bold+'" title="굵게" aria-label="굵게">B</button><button type="button" class="small-btn delete" aria-label="행사 삭제">×</button></div>').join('')+'</div>'}).join('')+'</div>').join('');
+ el.innerHTML=eventImportMarkup()+'<div class="import-actions"><p class="note">날짜별로 행사 편집 · B 굵게 · 색상</p><div class="week-controls"><button type="button" id="editPrev" class="week-arrow" aria-label="이전 주 편집">‹</button><button type="button" id="editToday" class="week-today">이번 주</button><button type="button" id="editNext" class="week-arrow" aria-label="다음 주 편집">›</button></div></div>'+[weekDates(eventEditOffset)].map((dates,i)=>'<div class="event-edit-week"><div class="event-week-title">'+esc(weekCaption(eventEditOffset))+'<span>'+esc(weekRange(dates))+'</span></div>'+dates.map(d=>{const k=calendarKey(d),items=draft.events[k]||[];return '<div class="event-edit-day"><div class="event-edit-day-head">'+esc(calendarLabel(d))+'<button class="event-add" type="button" data-event-add="'+k+'" '+(items.length>=8?'disabled':'')+'>+ 행사 추가</button></div>'+items.map((e,j)=>'<div class="event-edit-row" data-event-date="'+k+'" data-event-index="'+j+'"><textarea maxlength="240" aria-label="'+esc(calendarLabel(d)+' 행사 '+(j+1))+'" placeholder="행사 내용">'+esc(e.text)+'</textarea><input type="color" value="'+e.color+'" title="글자 색상" aria-label="글자 색상"><button type="button" class="event-bold" aria-pressed="'+e.bold+'" title="굵게" aria-label="굵게">B</button><button type="button" class="small-btn delete" aria-label="행사 삭제">×</button></div>').join('')+'</div>'}).join('')+'</div>').join('');
+ bindEventImport(el);$('#editPrev').onclick=()=>{eventEditOffset--;renderEventEditor(el)};$('#editNext').onclick=()=>{eventEditOffset++;renderEventEditor(el)};$('#editToday').onclick=()=>{eventEditOffset=0;renderEventEditor(el)};
  el.querySelectorAll('[data-event-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.eventAdd;draft.events[k]=draft.events[k]||[];if(draft.events[k].length>=8)return;draft.events[k].push({text:'',color:EVENT_COLOR,bold:false});renderEventEditor(el);const fields=el.querySelectorAll('[data-event-date="'+k+'"] textarea');fields[fields.length-1]?.focus()});
  el.querySelectorAll('[data-event-date]').forEach(row=>{const k=row.dataset.eventDate,j=Number(row.dataset.eventIndex),e=draft.events[k][j],area=row.querySelector('textarea'),color=row.querySelector('input'),bold=row.querySelector('.event-bold');const preview=()=>{area.style.color=e.color;area.style.fontWeight=e.bold?'800':'400';bold.setAttribute('aria-pressed',String(e.bold))};area.oninput=()=>e.text=area.value;color.oninput=()=>{e.color=color.value;preview()};bold.onclick=()=>{e.bold=!e.bold;preview()};row.querySelector('.delete').onclick=()=>{draft.events[k].splice(j,1);if(!draft.events[k].length)delete draft.events[k];renderEventEditor(el)};preview()});
 }
@@ -437,7 +555,7 @@ function input(label,val,attrs,cls=''){return '<label class="field '+cls+'">'+la
 function renderEditor(){let el=$('#panel');if(tab==='events'){renderEventEditor(el);return}if(tab==='banner'){el.innerHTML='<p class="note">공통 배너는 저장하면 모든 방문자에게 동일하게 적용됩니다.</p>'+input('포털 이름',draft.title,'data-root="title" maxlength="40"','full')+input('슬로건 (비워 두면 숨김)',draft.slogan??defaults.slogan,'data-root="slogan" maxlength="100"','full')+draft.banners.map((b,i)=>'<article class="editor-item"><div class="item-head"><strong>'+esc(b.title||'새 배너')+'</strong><button class="small-btn" data-move="'+i+',-1" aria-label="위로 이동" '+(i===0?'disabled':'')+'>↑</button><button class="small-btn" data-move="'+i+',1" aria-label="아래로 이동" '+(i===draft.banners.length-1?'disabled':'')+'>↓</button><button class="small-btn delete" data-remove="'+i+'">삭제</button></div><div class="fields">'+input('배너 제목',b.title,'data-banner="'+i+'" data-prop="title"')+input('아이콘 (이모지)',b.icon,'data-banner="'+i+'" data-prop="icon"')+input('설명',b.desc,'data-banner="'+i+'" data-prop="desc"')+'<label class="field">배너 크기<select data-banner="'+i+'" data-prop="size">'+[['small','작게 · 반 너비'],['wide','보통 · 전체 너비'],['large','크게 · 강조 배너']].map(([v,l])=>'<option value="'+v+'" '+(b.size===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+(isSchoolShare(b)?input('내부망 경로 (고정)',SCHOOL_SHARE,'type="text" readonly','full'):isNight(b)?input('연결 링크 (고정)',NIGHT_URL,'type="url" readonly','full'):input('연결 링크 (URL)',b.url,'type="url" placeholder="https://" data-banner="'+i+'" data-prop="url"','full'))+'</div></article>').join('')+'<button class="btn secondary full" id="addBanner">+ 배너 추가</button>';$('#addBanner').onclick=()=>{draft.banners.push({title:'새 배너',desc:'',icon:'🔗',size:'small',url:''});renderEditor()}}else{let active=draft.modes[draft.mode];el.innerHTML='<p class="note">시간표 종류를 선택하고 각 교시의 시작·종료 시각을 설정하세요. 필요한 경우 교시 시간을 수정할 수 있습니다.</p><label class="field">현재 적용할 시간표<select id="mode">'+Object.entries(draft.modes).map(([k,v])=>'<option value="'+k+'" '+(draft.mode===k?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label><p><label><input type="checkbox" id="weekends" style="width:auto" '+(draft.weekends?'checked':'')+'> 주말에도 시간표 적용</label></p><h3 class="section-title">'+esc(active.name)+'</h3>'+active.rows.map((r,i)=>'<div class="time-item">'+input('이름',r.label,'data-row="'+i+'" data-prop="label"')+input('시작',r.start,'type="time" data-row="'+i+'" data-prop="start"')+input('종료',r.end,'type="time" data-row="'+i+'" data-prop="end"')+'<button class="small-btn delete" data-delete-row="'+i+'">삭제</button></div>').join('')+'<button class="btn secondary full" id="addRow">+ 교시 추가</button>';$('#mode').onchange=e=>{draft.mode=e.target.value;renderEditor()};$('#weekends').onchange=e=>draft.weekends=e.target.checked;$('#addRow').onclick=()=>{active.rows.push({label:'새 교시',start:'08:00',end:'08:40'});renderEditor()}}
 el.querySelectorAll('[data-root]').forEach(x=>x.oninput=()=>draft[x.dataset.root]=x.value);el.querySelectorAll('[data-banner]').forEach(x=>x.oninput=()=>draft.banners[Number(x.dataset.banner)][x.dataset.prop]=x.value);el.querySelectorAll('[data-row]').forEach(x=>x.oninput=()=>draft.modes[draft.mode].rows[Number(x.dataset.row)][x.dataset.prop]=x.value);el.querySelectorAll('[data-remove]').forEach(x=>x.onclick=()=>{draft.banners.splice(Number(x.dataset.remove),1);renderEditor()});el.querySelectorAll('[data-move]').forEach(x=>x.onclick=()=>{let [i,d]=x.dataset.move.split(',').map(Number);let j=i+d;if(j>=0&&j<draft.banners.length){[draft.banners[i],draft.banners[j]]=[draft.banners[j],draft.banners[i]];renderEditor()}});el.querySelectorAll('[data-delete-row]').forEach(x=>x.onclick=()=>{draft.modes[draft.mode].rows.splice(Number(x.dataset.deleteRow),1);renderEditor()})}
 const passwordDialog=$('#passwordDialog'),passwordInput=$('#passwordInput'),passwordError=$('#passwordError'),unlockBtn=$('#unlockBtn');
-async function unlockEditor(){if(!await refreshShared(true))throw Error('공통 설정을 불러오지 못했습니다. 다시 시도해 주세요.');passwordDialog.close();draft=clone(data);draftRevision=sharedRevision;adminTeacherId=selectedTeacher(draft)?.id??draft.teachers[0]?.id??'';selectTab('banner');$('#editor').showModal()}
+async function unlockEditor(){if(!await refreshShared(true))throw Error('공통 설정을 불러오지 못했습니다. 다시 시도해 주세요.');passwordDialog.close();draft=clone(data);draftRevision=sharedRevision;eventEditOffset=0;adminTeacherId=selectedTeacher(draft)?.id??draft.teachers[0]?.id??'';selectTab('banner');$('#editor').showModal()}
 $('#adminBtn').onclick=()=>{passwordInput.value='';passwordError.textContent='';passwordDialog.showModal();passwordInput.focus()};
 $('#closePassword').onclick=()=>passwordDialog.close();
 passwordDialog.addEventListener('close',()=>{passwordInput.value='';passwordError.textContent=''});
