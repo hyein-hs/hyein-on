@@ -301,7 +301,46 @@ body[data-sky-dark="true"] .admin{color:#a13d70;background:#ffffffaa;border-colo
 .dashboard-side .event-week .event-table{flex:1;height:100%}
 .schedule-unified .meal-section{margin-top:auto;padding-top:12px;border-top:1px solid #efd9e5}
 }
-.schedule-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.schedule-picker select{min-width:100px;flex:1;border:1px solid #e6c7d7;border-radius:8px;padding:8px;background:white;color:#43283d}.schedule-picker button{white-space:nowrap}.schedule-picker .btn{padding:8px 11px}#personalPicker{padding-bottom:0}#personalSourceLabel{font-size:.72em;font-weight:500;color:#a74673}#catalogFile{max-width:100%}</style></head><body><div id="skyScene" aria-hidden="true"><div class="sky-orb"></div><div class="sky-sweep"></div><div class="sky-effects"></div></div>
+.schedule-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.schedule-picker select{min-width:100px;flex:1;border:1px solid #e6c7d7;border-radius:8px;padding:8px;background:white;color:#43283d}.schedule-picker button{white-space:nowrap}.schedule-picker .btn{padding:8px 11px}#personalPicker{padding-bottom:0}#personalSourceLabel{font-size:.72em;font-weight:500;color:#a74673}#catalogFile{max-width:100%}
+/* Full-height desktop dashboard; the small-screen layout remains unchanged. */
+@media (min-width:1100px) and (min-height:720px){
+ body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+ body>header{width:100%;flex:none;margin:0 auto;padding-top:24px}
+ body>main.main{width:100%;flex:1 0 auto;display:flex;flex-direction:column;margin:0 auto;padding-top:20px;padding-bottom:16px}
+ .portal-grid.top-overview{flex:1 0 auto;grid-template-rows:auto minmax(min-content,1fr);gap:22px 24px;align-items:stretch}
+ .portal-grid>.hero{padding-top:14px}
+ .portal-grid>.schedule-unified{display:flex;flex-direction:column;min-height:0;padding:18px 16px 17px}
+ .portal-grid .schedule-unified .main-clock{flex:none;padding:9px 6px 17px}
+ .schedule-unified .mini-schedule-section{display:flex;flex-direction:column;flex:1 0 auto;min-height:0;padding-top:7px}
+ .schedule-unified .mini-schedule-section .section-head{margin-bottom:10px;flex:none}
+ .schedule-unified .mini-schedule{flex:1 0 auto;display:flex;flex-direction:column}
+ .schedule-unified #miniSchedule{display:flex;flex:1 0 auto;flex-direction:column}
+ .schedule-unified .mini-table{height:100%;flex:1 0 auto;font-size:14px}
+ .schedule-unified .mini-table th,.schedule-unified .mini-table td{height:30px;padding:5px 5px}
+ .schedule-unified .mini-table thead th{height:33px}
+ .schedule-unified .mini-table th:first-child{width:128px}
+ .schedule-unified .mini-table tbody th{font-size:13px}
+ .schedule-unified .mini-table th small{font-size:10px}
+ .schedule-unified .meal-section{flex:none;margin:15px 0 0;padding-top:14px}
+ .schedule-unified .meal-carousel .meal-card{min-height:118px}
+ .portal-grid>.dashboard-side .links{gap:9px;margin-bottom:19px}
+ .portal-grid>.dashboard-side .banner{min-height:54px;padding:11px 13px}
+ .portal-grid>.dashboard-side .banner.large{min-height:67px}
+ .portal-grid>.dashboard-side .event-week .event-table{height:auto;flex:1 0 auto}
+ .portal-grid>.dashboard-side .event-table th,.portal-grid>.dashboard-side .event-table td{padding:9px 10px}
+ .portal-grid>.dashboard-side .event-table{font-size:14px}
+ .shortcut-actions{flex:none;margin-top:14px}
+}
+@media (min-width:1440px) and (min-height:720px){
+ body>header,body>main.main{max-width:1440px;padding-left:26px;padding-right:26px}
+ .portal-grid .hero h1{font-size:70px}
+ .portal-grid .schedule-unified .digital-time{font-size:clamp(85px,8vh,105px)}
+ .portal-grid .schedule-unified .clocktext{font-size:20px}
+ .portal-grid>.dashboard-side .section-head h2,.schedule-unified .mini-schedule-section h2,.schedule-unified .meal-heading h2{font-size:21px}
+ .portal-grid>.dashboard-side .banner .label{font-size:15px}
+ .portal-grid>.dashboard-side .banner.large .label{font-size:18px}
+}
+</style></head><body><div id="skyScene" aria-hidden="true"><div class="sky-orb"></div><div class="sky-sweep"></div><div class="sky-effects"></div></div>
 <header><div class="brand"><div class="mark">H</div><span class="school-name">목포혜인여자고등학교</span><span class="teacher-badge">교사용</span></div><button class="admin" id="adminBtn"><span aria-hidden="true">⚙</span> 설정</button></header>
 <main class="main"><div class="top-overview portal-grid"><section class="hero"><div class="hero-title-row"><h1 id="title">혜인<span>ON</span></h1><div class="sky-weather"><span id="skyWeather">목포 날씨 확인 중…</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="날씨 출처 Open-Meteo">Open-Meteo</a></div></div><p id="slogan"></p></section><div class="schedule-unified"><section class="clock main-clock" aria-label="현재 시각과 교시"><div class="clockdate" id="date"></div><div class="digital-time" id="digitalTime" aria-label="현재 시각">00:00</div><div class="clocktext" id="clock" aria-live="polite"></div><div class="period-detail" id="periodDetail" hidden></div></section><section class="mini-schedule-section" aria-labelledby="myScheduleTitle"><div class="section-head"><h2 id="myScheduleTitle">내 시간표 <small id="personalSourceLabel"></small></h2><button type="button" id="todayScheduleToggle" class="today-toggle" aria-haspopup="dialog" aria-controls="personalDialog"><span aria-hidden="true">▦</span> 불러오기 · 편집</button></div><div class="mini-schedule"><div id="miniSchedule"></div></div></section><section class="meal-section" id="dailyMeals" aria-labelledby="mealTitle"><div class="meal-heading"><div><h2 id="mealTitle">오늘의 급식</h2><span class="meal-date" id="mealDate" hidden></span></div></div><div class="meal-carousel"><button type="button" id="mealPrev" class="meal-nav" aria-label="조식 보기"><span aria-hidden="true">‹</span><small>조식</small></button><div class="meal-grid" id="mealGrid" aria-live="polite"></div><button type="button" id="mealNext" class="meal-nav" aria-label="석식 보기"><span aria-hidden="true">›</span><small>석식</small></button></div><div class="meal-note compact-meal-note" id="mealNote" hidden><span id="mealStatus" role="status"></span></div></section></div><div class="dashboard-side"><div class="section-head"><h2>바로가기</h2><span id="linkCount" hidden></span><span id="sharedStatus" class="shared-status" title="공통 배너 상태">연결 중</span></div><section class="links" id="links"></section><section class="events-section" id="weeklyEvents" aria-labelledby="eventsTitle"><div class="section-head"><h2 id="eventsTitle">주간 행사</h2><div class="week-controls"><button type="button" class="week-arrow" id="weekPrev" aria-label="이전 주">‹</button><button type="button" class="week-today" id="weekToday" aria-label="이번 주로 돌아가기">이번 주</button><button type="button" class="week-arrow" id="weekNext" aria-label="다음 주">›</button></div></div><div id="eventWeeks"></div></section>
 </div></div><section class="shortcut-actions" aria-label="혜인ON 바로가기 만들기"><button type="button" id="mobileShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">📱</span>모바일 아이콘</button><button type="button" id="pcShortcut" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">🖥️</span>PC 바로가기</button><button type="button" id="startPage" class="shortcut-button"><span aria-hidden="true" class="shortcut-glyph">🏠</span>이 화면을 시작 페이지로</button></section>
@@ -309,7 +348,7 @@ body[data-sky-dark="true"] .admin{color:#a13d70;background:#ffffffaa;border-colo
 <dialog id="shortcutDialog" class="shortcut-dialog" aria-labelledby="shortcutTitle"><div class="modal-head"><h2 id="shortcutTitle">혜인ON 바로가기</h2><button class="close" id="closeShortcut" aria-label="닫기">×</button></div><div class="shortcut-panel" id="shortcutPanel"></div></dialog>
 <dialog id="passwordDialog" aria-labelledby="passwordTitle"><div class="modal-head"><strong>관리자 인증</strong><button class="close" id="closePassword" aria-label="닫기">×</button></div><form class="password-body" id="passwordForm"><div class="lock-icon" aria-hidden="true">🔒</div><h3 id="passwordTitle">설정</h3><p class="note" id="passwordPrompt">관리자 비밀번호를 입력하세요.</p><label class="field">비밀번호<input id="passwordInput" type="password" autocomplete="current-password" required placeholder="비밀번호"></label><p id="passwordError" class="password-error" role="alert"></p><button class="btn" id="unlockBtn" type="submit">설정 열기</button></form></dialog>
 
-<dialog id="personalDialog" aria-labelledby="personalTitle"><div class="modal-head"><h2 id="personalTitle">시간표 편집</h2><button class="close" id="closePersonal" aria-label="닫기">×</button></div><div class="panel" id="personalPicker"></div><div class="panel" id="personalPanel"></div><div class="actions"><button class="btn secondary" id="exportPersonalHtml" type="button">HTML 저장</button><button class="btn secondary" id="cancelPersonal">취소</button><button class="btn" id="savePersonal">저장</button></div></dialog>
+<dialog id="personalDialog" aria-labelledby="personalTitle"><div class="modal-head"><h2 id="personalTitle">시간표 편집</h2><button class="close" id="closePersonal" aria-label="닫기">×</button></div><div class="panel" id="personalPicker"></div><div class="panel" id="personalPanel"></div><div class="actions"><button class="btn secondary" id="cancelPersonal">취소</button><button class="btn" id="savePersonal">저장</button></div></dialog>
 <dialog id="editor"><div class="modal-head"><h2>설정</h2><button class="close" id="closeEditor" aria-label="닫기">×</button></div><div class="tabs"><button class="tab active" data-tab="banner">공통 배너 설정</button><button class="tab" data-tab="events">주간 행사</button><button class="tab" data-tab="catalog">공통 시간표</button><button class="tab" data-tab="schedule">교시 시간</button></div><div id="panel" class="panel"></div><div class="actions"><button class="btn secondary" id="cancel">취소</button><button class="btn" id="save">변경사항 저장</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s), key='hyein-on-v1';
@@ -658,7 +697,6 @@ function renderTeacherEditor(el){
 
 $('#todayScheduleToggle').onclick=()=>{personalDraft=clone({...data,personal:effectivePersonal(data)});renderPersonalPicker();renderPersonalEditor($('#personalPanel'),personalDraft);$('#personalDialog').showModal();tick()};
 $('#closePersonal').onclick=$('#cancelPersonal').onclick=()=>$('#personalDialog').close();
-$('#exportPersonalHtml').onclick=()=>{const rows=personalRows(personalDraft),days=dayNames.slice(0,5);const html='<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>혜인ON 내 시간표</title><style>body{font-family:system-ui;padding:18px;background:#fff5f9;color:#43283d}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #e5c5d5;padding:8px;text-align:center;overflow-wrap:anywhere}th{background:#fbdde9}</style><h2>내 시간표</h2><table><thead><tr><th>교시</th>'+days.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><th>'+esc(r.label)+'<br><small>'+esc(r.start)+'</small></th>'+days.map((_,i)=>'<td>'+esc(personalValue(personalDraft,i,r.label))+'</td>').join('')+'</tr>').join('')+'</tbody></table></html>';const a=document.createElement('a'),url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.href=url;a.download='혜인ON_내시간표.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('#savePersonal').onclick=()=>{try{const next={...data,teacherId:'',personal:clone(personalDraft.personal),personalSource:personalDraft.personalSource||null};localStorage.setItem(key,JSON.stringify(localOnly(next)));data=next;$('#personalDialog').close();render();notify('시간표가 저장되었습니다.')}catch{notify('저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.')}};
 function selectTab(t){tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));renderEditor()}
 function input(label,val,attrs,cls=''){return '<label class="field '+cls+'">'+label+'<input value="'+esc(val)+'" '+attrs+'></label>'}
