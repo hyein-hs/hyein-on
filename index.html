@@ -650,12 +650,31 @@ function renderCatalogEditor(el){
  apply.onclick=()=>{if(!pending)return;if((catalog.teachers.length||catalog.classes.length)&&!confirm('기존 공통 시간표를 새 파일로 교체할까요? 개인별 저장된 시간표는 유지됩니다.'))return;draft.catalog=clone(pending);renderCatalogEditor(el);notify('공통 시간표 준비 완료 · 변경사항 저장을 눌러 적용하세요.')};
 }
 function renderPersonalPicker(){
- const root=$('#personalPicker'),catalog=normalizeCatalog(data.catalog),source=personalDraft.personalSource||{};root.innerHTML='<div class="schedule-picker"><select id="catalogKind" aria-label="시간표 기준"><option value="teachers">교사</option><option value="classes">학급</option></select><select id="catalogChoice" aria-label="교사 또는 학급 선택"></select><button type="button" class="btn secondary" id="loadCatalog">불러오기</button></div><p class="note" id="catalogPickerNote"></p>';
- const kind=$('#catalogKind'),choice=$('#catalogChoice'),load=$('#loadCatalog'),note=$('#catalogPickerNote');
- kind.value=source.kind==='classes'?'classes':'teachers';
- const populate=()=>{const list=catalog[kind.value];choice.innerHTML='<option value="">'+(kind.value==='teachers'?'교사 선택':'학급 선택')+'</option>'+list.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true})).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');if(source.kind===kind.value)choice.value=source.id||'';load.disabled=!choice.value;note.textContent=!list.length?'공통 시간표가 아직 등록되지 않았습니다. 직접 편집할 수 있습니다.':'불러온 후 수정하고 저장하면 현재 브라우저에만 적용됩니다.'};
- kind.onchange=populate;choice.onchange=()=>load.disabled=!choice.value;populate();
- load.onclick=()=>{const entry=catalog[kind.value].find(x=>x.id===choice.value);if(!entry)return;if(Object.keys(personalDraft.personal||{}).length&&!confirm('현재 편집 중인 시간표를 '+entry.name+' 시간표로 교체할까요?'))return;personalDraft.personal=clone(entry.slots);personalDraft.personalSource={kind:kind.value,id:entry.id,name:entry.name};renderPersonalEditor($('#personalPanel'),personalDraft);note.textContent=entry.name+' 시간표 불러오기 완료 · 수정한 뒤 저장하세요.'};
+ const root=$('#personalPicker'),catalog=normalizeCatalog(data.catalog),remembered=new Map();
+ const source=()=>personalDraft.personalSource||{};
+ const selectionKey=(kind,id)=>JSON.stringify([kind,id]);
+ root.innerHTML='<div class="schedule-picker"><select id="catalogKind" aria-label="시간표 기준"><option value="teachers">교사</option><option value="classes">학급</option></select><select id="catalogChoice" aria-label="교사 또는 학급 선택"></select></div><p class="note" id="catalogPickerNote"></p>';
+ const kind=$('#catalogKind'),choice=$('#catalogChoice'),note=$('#catalogPickerNote');
+ kind.value=source().kind==='classes'?'classes':'teachers';
+ function populate(){
+  const list=catalog[kind.value],current=source();
+  choice.innerHTML='<option value="">'+(kind.value==='teachers'?'교사 선택':'학급 선택')+'</option>'+list.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true})).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+  if(current.kind===kind.value)choice.value=current.id||'';
+  note.textContent=!list.length?'공통 시간표가 아직 등록되지 않았습니다. 직접 편집할 수 있습니다.':choice.value?current.name+' 시간표 · 수정한 뒤 저장하세요.':'이름을 선택하면 시간표가 바로 표시됩니다.';
+ }
+ kind.onchange=populate;
+ choice.onchange=()=>{
+  const entry=catalog[kind.value].find(x=>x.id===choice.value);
+  if(!entry){note.textContent='이름을 선택하면 시간표가 바로 표시됩니다. 현재 시간표는 유지됩니다.';return}
+  const current=source();
+  if(current.kind&&current.id)remembered.set(selectionKey(current.kind,current.id),clone(personalDraft.personal||{}));
+  const key=selectionKey(kind.value,entry.id);
+  personalDraft.personal=clone(remembered.get(key)??entry.slots);
+  personalDraft.personalSource={kind:kind.value,id:entry.id,name:entry.name};
+  renderPersonalEditor($('#personalPanel'),personalDraft);
+  note.textContent=entry.name+' 시간표 · 수정한 뒤 저장하세요.';
+ };
+ populate();
 }
 function normalizeTeachers(raw){
  const arr=Array.isArray(raw)?raw:Array.isArray(raw?.teachers)?raw.teachers:[];
